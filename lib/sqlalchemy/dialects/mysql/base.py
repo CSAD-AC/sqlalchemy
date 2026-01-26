@@ -2543,7 +2543,7 @@ class MySQLDialect(default.DefaultDialect):
 
     def get_isolation_level(self, dbapi_connection):
         cursor = dbapi_connection.cursor()
-        if self._is_mysql and self.server_version_info >= (5, 7, 20):
+        if self._is_mysql and self.server_version_info <= (8, 99, 99):
             cursor.execute("SELECT @@transaction_isolation")
         else:
             cursor.execute("SELECT @@tx_isolation")
